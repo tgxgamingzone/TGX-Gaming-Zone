@@ -13,6 +13,9 @@
     h1{margin:0;color:var(--blue);font-size:clamp(2rem,6vw,3.3rem);letter-spacing:.045em;font-weight:900;text-shadow:0 0 22px #35cfff33}
     .subtitle{margin:10px 0 0;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.24em}
     .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:20px}
+    .game-card{aspect-ratio:1/1;min-width:0;display:flex;align-items:center;justify-content:center;padding:10px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#192b43,var(--card));color:var(--text);text-align:center;font-weight:750;font-size:clamp(.62rem,.9vw,.82rem);line-height:1.3;overflow-wrap:anywhere}
+    .game-card:hover{border-color:var(--blue);box-shadow:0 8px 24px #35cfff1f}
+    .back-button{margin-top:20px}
     .category{aspect-ratio:1 / 1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 8px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#192b43,var(--card));color:var(--text);text-align:center;font-weight:800;letter-spacing:.035em;transition:.18s}
     .category:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 8px 24px #35cfff1f}
     .game-icon{font-size:clamp(1.25rem,2.2vw,2rem);color:var(--blue)}.category span:last-child{font-size:clamp(.62rem,1vw,.88rem);line-height:1.25;overflow-wrap:anywhere}button,input{font:inherit}
@@ -27,7 +30,8 @@
     .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}.item:last-child{border:0}
     .item-actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:11px 13px;border-radius:9px;background:#10283a;color:#b9eaff;margin:12px 0}.error{background:#351b28;color:#ffb3bf}
     .small{font-size:.82rem;color:var(--muted);line-height:1.5}.footer{margin-top:22px;text-align:center;color:#607b9b;font-size:.78rem}
-    @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}\n    @media(max-width:520px){body{padding:18px 12px}.top{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{padding:10px 6px}.category span:last-child{font-size:.68rem}}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+    @media(max-width:520px){body{padding:18px 12px}.top{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{padding:10px 6px}.category span:last-child{font-size:.68rem}}
   </style>
 </head>
 <body>
@@ -54,6 +58,13 @@
     <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>GBA GAMES</span></article>
     <article class="category"><span class="game-icon" aria-hidden="true">📱</span><span>ANDROID GAMES</span></article>
     <article class="category"><span class="game-icon" aria-hidden="true">🍎</span><span>macOS GAMES</span></article>
+  </section>
+  <section id="pcGamesView" class="hidden" aria-label="PC games">
+    <div class="row" style="justify-content:space-between;margin-top:22px">
+      <h2 style="color:var(--blue);margin:0">PC GAMES <span id="pcGameCount" class="small"></span></h2>
+      <button id="backCategories" class="back-button" type="button">← Categories</button>
+    </div>
+    <div id="pcGamesGrid" class="grid" aria-label="PC games list"></div>
   </section>
   <p id="publicStatus" class="status" aria-live="polite"></p>
 
@@ -126,12 +137,40 @@
       return;
     }
     grid.innerHTML = categories.map(c =>
-      `<article class="category"><span class="game-icon" aria-hidden="true">${iconFor(c.name)}</span><span>${escapeHtml(c.name)}</span></article>`
+      `<article class="category" ${c.name.toLowerCase().includes("pc") ? 'data-open-pc="true" role="button" tabindex="0"' : ''}><span class="game-icon" aria-hidden="true">${iconFor(c.name)}</span><span>${escapeHtml(c.name)}</span></article>`
     ).join("");
   }
+  function openPcGames() {
+    show(grid, false);
+    show($("pcGamesView"), true);
+    $("pcGamesGrid").innerHTML = pcGames.map(name =>
+      `<article class="game-card">${escapeHtml(name)}</article>`
+    ).join("");
+    $("pcGameCount").textContent = `(${pcGames.length} titles)`;
+    message("publicStatus", `${pcGames.length} PC games in the collection`);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  function showCategories() {
+    show($("pcGamesView"), false);
+    show(grid, true);
+    message("publicStatus", `${categories.length} game categories`);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  grid.addEventListener("click", e => {
+    const card = e.target.closest('[data-open-pc="true"]');
+    if (card) openPcGames();
+  });
+  grid.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches('[data-open-pc="true"]')) {
+      e.preventDefault(); openPcGames();
+    }
+  });
+  $("backCategories").addEventListener("click", showCategories);
+
   async function loadCategories() {
     if (!supabase) {
-      grid.innerHTML = '<p class="status">Connect Supabase to load your live game categories. Follow SETUP.md in the project folder.</p>';
+      renderPublic();
+      message("publicStatus", "Built-in game categories are available. Configure Supabase to enable live admin updates.");
       return;
     }
     const { data, error } = await supabase.from("game_categories").select("id,name,sort_order").order("sort_order").order("name");
