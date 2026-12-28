@@ -13,9 +13,6 @@
     h1{margin:0;color:var(--blue);font-size:clamp(2rem,6vw,3.3rem);letter-spacing:.045em;font-weight:900;text-shadow:0 0 22px #35cfff33}
     .subtitle{margin:10px 0 0;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.24em}
     .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:20px}
-    .game-card{aspect-ratio:1/1;min-width:0;display:flex;align-items:center;justify-content:center;padding:10px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#192b43,var(--card));color:var(--text);text-align:center;font-weight:750;font-size:clamp(.62rem,.9vw,.82rem);line-height:1.3;overflow-wrap:anywhere}
-    .game-card:hover{border-color:var(--blue);box-shadow:0 8px 24px #35cfff1f}
-    .back-button{margin-top:20px}
     .category{aspect-ratio:1 / 1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 8px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#192b43,var(--card));color:var(--text);text-align:center;font-weight:800;letter-spacing:.035em;transition:.18s}
     .category:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 8px 24px #35cfff1f}
     .game-icon{font-size:clamp(1.25rem,2.2vw,2rem);color:var(--blue)}.category span:last-child{font-size:clamp(.62rem,1vw,.88rem);line-height:1.25;overflow-wrap:anywhere}button,input{font:inherit}
@@ -23,6 +20,11 @@
     button:hover{border-color:var(--blue)}button.primary{background:var(--blue);color:#06121b;border-color:var(--blue)}button.danger{border-color:#753447;color:#ff9aaa;background:#321c2a}
     .admin-link{background:transparent;color:var(--muted)}.status{color:var(--muted);font-size:.9rem;margin:14px 0}
     .panel{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+    .game-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+    .game-entry{padding:12px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#192b43,var(--card));overflow-wrap:anywhere;min-height:58px;display:flex;align-items:center;font-weight:650}
+    .category{cursor:pointer}
+    @media(max-width:700px){.game-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:390px){.game-list{grid-template-columns:1fr}}
     .panel h2{margin:0 0 14px;color:var(--blue)}.hidden{display:none!important}
     .field{display:grid;gap:6px;margin:12px 0}.field label{font-size:.9rem;color:var(--muted)}
     input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#091321;color:var(--text)}
@@ -30,8 +32,7 @@
     .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}.item:last-child{border:0}
     .item-actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:11px 13px;border-radius:9px;background:#10283a;color:#b9eaff;margin:12px 0}.error{background:#351b28;color:#ffb3bf}
     .small{font-size:.82rem;color:var(--muted);line-height:1.5}.footer{margin-top:22px;text-align:center;color:#607b9b;font-size:.78rem}
-    @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
-    @media(max-width:520px){body{padding:18px 12px}.top{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{padding:10px 6px}.category span:last-child{font-size:.68rem}}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}\n    @media(max-width:520px){body{padding:18px 12px}.top{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{padding:10px 6px}.category span:last-child{font-size:.68rem}}
   </style>
 </head>
 <body>
@@ -59,12 +60,12 @@
     <article class="category"><span class="game-icon" aria-hidden="true">📱</span><span>ANDROID GAMES</span></article>
     <article class="category"><span class="game-icon" aria-hidden="true">🍎</span><span>macOS GAMES</span></article>
   </section>
-  <section id="pcGamesView" class="hidden" aria-label="PC games">
-    <div class="row" style="justify-content:space-between;margin-top:22px">
-      <h2 style="color:var(--blue);margin:0">PC GAMES <span id="pcGameCount" class="small"></span></h2>
-      <button id="backCategories" class="back-button" type="button">← Categories</button>
-    </div>
-    <div id="pcGamesGrid" class="grid" aria-label="PC games list"></div>
+  <section id="pcGamesPanel" class="panel hidden" aria-label="PC games">
+    <div class="row" style="justify-content:space-between"><h2>PC GAMES</h2><button id="backToCategories" type="button">← Back</button></div>
+    <p class="small" id="pcGameCount"></p>
+    <div class="field"><label for="pcGameSearch">Search PC games</label><input id="pcGameSearch" type="search" placeholder="Type a game title..."></div>
+    <div id="pcGameGrid" class="game-list"></div>
+    <p id="noPcGames" class="status hidden">No matching games found.</p>
   </section>
   <p id="publicStatus" class="status" aria-live="polite"></p>
 
@@ -114,6 +115,28 @@
   const grid = $("categoryGrid");
   let categories = [];
 
+  const pcGames = ["Assassin's Creed Odyssey", "Assassin's Creed Brotherhood", "Assassin's Creed III", "Assassin's Creed IV: Black Flag", "Assassin's Creed Origins", "Hitman (2016) GOTY", "Terminator 2D: No Fate", "Alan Wake Remastered", "Bully", "Dead Space (Remake)", "Dead Space 2", "Devil May Cry 4 Special Edition", "Devil May Cry 5", "Euro Truck Simulator 2", "F.E.A.R. 1, 2 & 3 Complete Edition", "F.E.A.R. Platinum", "Grand Theft Auto IV", "Grand Theft Auto V", "Just Cause 2", "Just Cause 3", "Just Cause 4 Complete Edition", "Need for Speed: Most Wanted (2012)", "One Piece: Pirate Warriors 3", "Resident Evil 2 (Remake)", "Resident Evil 4 (Remake)", "Resident Evil 5", "Resident Evil 6", "Street Fighter V: Champion Edition", "The Legend of Korra", "NieR: Automata", "BioShock 2 Remastered", "Borderlands 2", "Tomb Raider GOTY", "Call of Duty: Modern Warfare 2", "Call of Duty: Black Ops III", "Call of Duty: Advanced Warfare", "Call of Duty 2", "Left 4 Dead 2", "NBA 2K27", "Far Cry 3", "Far Cry 4", "Far Cry 5", "Far Cry 2", "Call of Duty: World at War", "God of War Ragnarök", "God of War (2018)", "Dragon Ball: Sparking! ZERO", "The Evil Within 2", "The Amazing Spider-Man 2", "The Amazing Spider-Man", "Tekken 7", "Final Fantasy VII Rebirth", "Final Fantasy VII Remake Intergrade", "Hitman: Absolution", "Dragon's Dogma: Dark Arisen", "Prince of Persia (2008)", "DiRT 3 Complete Edition", "Need for Speed: Shift", "Sonic Generations", "Resident Evil 4: Ultimate HD Edition", "Watch Dogs", "Counter-Strike: Condition Zero", "Resident Evil Revelations 2", "Need for Speed Rivals", "Rise of the Tomb Raider", "Black Mesa: Definitive Edition", "Aliens vs. Predator", "Max Payne 3", "Sleeping Dogs: Definitive Edition", "Cyberpunk 2077", "World War Z: Aftermath", "Naruto Shippuden: Ultimate Ninja Storm 3", "Naruto Shippuden: Ultimate Ninja Storm 4", "Monster Hunter Rise: Sunbreak", "Monster Hunter: World – Iceborne", "GrandChase Classic", "Jump Force", "Silent Hill 2 (Remake)", "Assassin's Creed Unity", "Trails in the Sky 1st Chapter", "Metal Gear Solid Δ: Snake Eater", "Ori and the Blind Forest", "Sea of Stars", "Medal of Honor (2010)", "Crysis", "Ghost of Tsushima", "Mortal Kombat Komplete Edition", "Burnout Paradise Remastered", "Naruto x Boruto: Ultimate Ninja Storm Connections", "Stray", "Control Ultimate Edition", "Ryse: Son of Rome", "The Witcher 3: Wild Hunt", "MiSide", "DmC: Devil May Cry", "Little Nightmares", "Little Nightmares II", "Reanimal", "The Elder Scrolls V: Skyrim Legendary Edition", "Red Dead Redemption", "Red Dead Redemption 2", "Mad Max", "Resident Evil 3 (Remake)", "Bleach: Rebirth of Souls", "Monster Hunter Stories 2: Wings of Ruin", "Monster Hunter Stories", "Slay the Spire 2", "Attack on Titan: Wings of Freedom", "The Walking Dead: The Final Season", "Project Zomboid", "Prototype 2", "Warcraft III", "Shadow of the Tomb Raider: Definitive Edition", "Idate", "Forza Horizon 5", "Forza Horizon 4", "Grand Theft Auto: San Andreas", "Assassin's Creed Rogue", "Batman: Arkham Knight", "Sekiro: Shadows Die Twice", "Need for Speed: Carbon", "It Takes Two", "Tekken 8"];
+  function renderPcGames(filter = "") {
+    const matches = pcGames.filter(name => name.toLowerCase().includes(filter.trim().toLowerCase()));
+    $("pcGameGrid").innerHTML = matches.map(name => `<div class="game-entry">${escapeHtml(name)}</div>`).join("");
+    $("pcGameCount").textContent = `${matches.length} of ${pcGames.length} PC games`;
+    show($("noPcGames"), matches.length === 0);
+  }
+  grid.addEventListener("click", event => {
+    const card = event.target.closest(".category");
+    if (!card) return;
+    const label = card.querySelector("span:last-child")?.textContent?.trim().toLowerCase() || "";
+    if (label === "pc games") {
+      show(grid, false); show($("pcGamesPanel"), true); show($("publicStatus"), false);
+      renderPcGames($("pcGameSearch").value); window.scrollTo({top: 0, behavior: "smooth"});
+    }
+  });
+  $("backToCategories").addEventListener("click", () => {
+    show($("pcGamesPanel"), false); show(grid, true); show($("publicStatus"), true);
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+  $("pcGameSearch").addEventListener("input", event => renderPcGames(event.target.value));
+
   function message(id, text, isError=false) {
     const el = $(id); el.textContent = text; el.classList.toggle("error", isError);
   }
@@ -137,40 +160,12 @@
       return;
     }
     grid.innerHTML = categories.map(c =>
-      `<article class="category" ${c.name.toLowerCase().includes("pc") ? 'data-open-pc="true" role="button" tabindex="0"' : ''}><span class="game-icon" aria-hidden="true">${iconFor(c.name)}</span><span>${escapeHtml(c.name)}</span></article>`
+      `<article class="category"><span class="game-icon" aria-hidden="true">${iconFor(c.name)}</span><span>${escapeHtml(c.name)}</span></article>`
     ).join("");
   }
-  function openPcGames() {
-    show(grid, false);
-    show($("pcGamesView"), true);
-    $("pcGamesGrid").innerHTML = pcGames.map(name =>
-      `<article class="game-card">${escapeHtml(name)}</article>`
-    ).join("");
-    $("pcGameCount").textContent = `(${pcGames.length} titles)`;
-    message("publicStatus", `${pcGames.length} PC games in the collection`);
-    window.scrollTo({top:0, behavior:"smooth"});
-  }
-  function showCategories() {
-    show($("pcGamesView"), false);
-    show(grid, true);
-    message("publicStatus", `${categories.length} game categories`);
-    window.scrollTo({top:0, behavior:"smooth"});
-  }
-  grid.addEventListener("click", e => {
-    const card = e.target.closest('[data-open-pc="true"]');
-    if (card) openPcGames();
-  });
-  grid.addEventListener("keydown", e => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches('[data-open-pc="true"]')) {
-      e.preventDefault(); openPcGames();
-    }
-  });
-  $("backCategories").addEventListener("click", showCategories);
-
   async function loadCategories() {
     if (!supabase) {
-      renderPublic();
-      message("publicStatus", "Built-in game categories are available. Configure Supabase to enable live admin updates.");
+      grid.innerHTML = '<p class="status">Connect Supabase to load your live game categories. Follow SETUP.md in the project folder.</p>';
       return;
     }
     const { data, error } = await supabase.from("game_categories").select("id,name,sort_order").order("sort_order").order("name");
