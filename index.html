@@ -13,7 +13,7 @@
     h1{margin:0;color:var(--blue);font-size:clamp(2rem,6vw,3.3rem);letter-spacing:.045em;font-weight:900;text-shadow:0 0 22px #35cfff33}
     .subtitle{margin:10px 0 0;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.24em}
     .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:20px}
-    .category{aspect-ratio:1 / 1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 8px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#192b43,var(--card));color:var(--text);text-align:center;font-weight:800;letter-spacing:.035em;transition:.18s}
+    .category{width:100%;aspect-ratio:1 / 1;cursor:pointer;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px 8px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#192b43,var(--card));color:var(--text);text-align:center;font-weight:800;letter-spacing:.035em;transition:.18s}
     .category:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:0 8px 24px #35cfff1f}
     .game-icon{font-size:clamp(1.25rem,2.2vw,2rem);color:var(--blue)}.category span:last-child{font-size:clamp(.62rem,1vw,.88rem);line-height:1.25;overflow-wrap:anywhere}button,input{font:inherit}
     button{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#18314b;color:var(--text);font-weight:700;cursor:pointer}
@@ -24,10 +24,10 @@
     .field{display:grid;gap:6px;margin:12px 0}.field label{font-size:.9rem;color:var(--muted)}
     input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#091321;color:var(--text)}
     .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:180px}
-    .game-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-entry{padding:11px 12px;border:1px solid #25466a;border-radius:9px;background:#15243a;overflow-wrap:anywhere}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}.item:last-child{border:0}
+    .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff12}.item:last-child{border:0}
     .item-actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:11px 13px;border-radius:9px;background:#10283a;color:#b9eaff;margin:12px 0}.error{background:#351b28;color:#ffb3bf}
     .small{font-size:.82rem;color:var(--muted);line-height:1.5}.footer{margin-top:22px;text-align:center;color:#607b9b;font-size:.78rem}
-    @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}\n    @media(max-width:520px){.game-list{grid-template-columns:1fr}body{padding:18px 12px}.top{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{padding:10px 6px}.category span:last-child{font-size:.68rem}}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}\n    @media(max-width:520px){body{padding:18px 12px}.top{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category{padding:10px 6px}.category span:last-child{font-size:.68rem}}
   </style>
 </head>
 <body>
@@ -42,28 +42,25 @@
   </header>
 
   <section id="categoryGrid" class="grid" aria-label="Game categories">
-    <article class="category"><span class="game-icon" aria-hidden="true">🖥️</span><span>PC GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>NINTENDO SWITCH GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>PS2 GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>PSP GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>WII U GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>3DS GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>NDS GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>GAMECUBE GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>DREAMCAST GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🎮</span><span>GBA GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">📱</span><span>ANDROID GAMES</span></article>
-    <article class="category"><span class="game-icon" aria-hidden="true">🍎</span><span>macOS GAMES</span></article>
-  </section>
-  <section id="pcGamesView" class="panel hidden" aria-label="PC games">
-    <div class="row" style="justify-content:space-between">
-      <h2>PC GAMES <span id="pcGameCount"></span></h2>
-      <button id="backToCategories" type="button">← Back</button>
-    </div>
-    <div class="field"><label for="gameSearch">Search PC games</label><input id="gameSearch" type="search" placeholder="Type a game title…"></div>
-    <div id="pcGameList" class="game-list"></div>
+    <button class="category" type="button" data-category="PC GAMES"><span class="game-icon" aria-hidden="true">🖥️</span><span>PC GAMES</span></button>
+    <button class="category" type="button" data-category="NINTENDO SWITCH GAMES"><span class="game-icon" aria-hidden="true">🎮</span><span>NINTENDO SWITCH GAMES</span></button>
+    <button class="category" type="button" data-category="PS2 GAMES"><span class="game-icon" aria-hidden="true">🎮</span><span>PS2 GAMES</span></button>
+    <button class="category" type="button" data-category="PSP GAMES"><span class="game-icon" aria-hidden="true">🎮</span><span>PSP GAMES</span></button>
+    <button class="category" type="button" data-category="WII U GAMES"><span class="game-icon" aria-hidden="true">🎮</span><span>WII U GAMES</span></button>
+    <button class="category" type="button" data-category="3DS GAMES"><span class="game-icon" aria-hidden="true">🎮</span><span>3DS GAMES</span></button>
+    <button class="category" type="button" data-category="NDS GAMES"><span class="game-icon" aria-hidden="true">🎮</span><span>NDS GAMES</span></button>
+    <button class="category" type="button" data-category="GAMECUBE GAMES"><span class="game-icon" aria-hidden="true">🎮</span><span>GAMECUBE GAMES</span></button>
+    <button class="category" type="button" data-category="DREAMCAST GAMES"><span class="game-icon" aria-hidden="true">🎮</span><span>DREAMCAST GAMES</span></button>
+    <button class="category" type="button" data-category="GBA GAMES"><span class="game-icon" aria-hidden="true">🎮</span><span>GBA GAMES</span></button>
+    <button class="category" type="button" data-category="ANDROID GAMES"><span class="game-icon" aria-hidden="true">📱</span><span>ANDROID GAMES</span></button>
+    <button class="category" type="button" data-category="macOS GAMES"><span class="game-icon" aria-hidden="true">🍎</span><span>macOS GAMES</span></button>
   </section>
   <p id="publicStatus" class="status" aria-live="polite"></p>
+  <section id="gamesPanel" class="panel hidden" aria-live="polite">
+    <div class="row" style="justify-content:space-between"><h2 id="gamesHeading">Games</h2><button id="closeGames" type="button">Back to categories</button></div>
+    <div id="gamesList" class="grid"></div>
+    <p id="gamesEmpty" class="small">No game titles have been added to this category yet.</p>
+  </section>
 
   <section id="loginPanel" class="panel hidden">
     <div class="row" style="justify-content:space-between"><h2>Admin Login</h2><button id="closeLogin" type="button">Close</button></div>
@@ -111,36 +108,6 @@
   const grid = $("categoryGrid");
   let categories = [];
 
-  const PC_GAMES = ["Assassins Creed Odyssey", "Assassins Creed Brotherhood", "Assassins Creed 3", "Assassins Creed 4 Black Flag", "Assassins Creed Origins", "Hitman 2016 GOTY", "Terminator 2D No Fate", "Alan Wake Remastered", "Bully", "Dead Space Remake", "Dead Space 2", "Devil May Cry 4 Special Edition", "Devil May Cry 5", "Euro Truck Simulator 2", "FEAR 1 2 3 Complete Edition", "FEAR Platinum", "GTA IV", "GTA V", "Just Cause 2", "Just Cause 3", "Just Cause 4 Complete Edition", "Need for Speed Most Wanted 2012", "One Piece Pirate Warriors 3", "Resident Evil 2 Remake", "Resident Evil 4 Remake", "Resident Evil 5", "Resident Evil 6", "Street Fighter V Champion Edition", "The Legend of Korra", "NieR Automata", "BioShock 2 Remastered", "Borderlands 2", "Tomb Raider GOTY", "Call of Duty Modern Warfare 2", "Call of Duty Black Ops 3", "Call of Duty Advanced Warfare", "Call of Duty 2", "Left 4 Dead 2", "NBA 2K27", "Far Cry 3", "Far Cry 4", "Far Cry 5", "Far Cry 2", "Call of Duty World at War", "God of War Ragnarok", "God of War 2018", "Dragon Ball Sparking Zero", "The Evil Within 2", "The Amazing Spider-Man 2", "The Amazing Spider-Man", "Tekken 7", "Final Fantasy VII Rebirth", "Final Fantasy VII Remake Intergrade", "Hitman Absolution", "Dragon's Dogma Dark Arisen", "Prince of Persia 2008", "DiRT 3 Complete Edition", "Need for Speed Shift", "Sonic Generations", "Resident Evil 4 Ultimate HD Edition", "Watch Dogs 1", "Counter-Strike Condition Zero", "Resident Evil Revelations 2", "Need for Speed Rivals", "Rise of the Tomb Raider", "Black Mesa Definitive Edition", "Alien vs Predator", "Max Payne 3", "Sleeping Dogs Definitive Edition", "Cyberpunk 2077", "World War Z Aftermath", "Naruto Shippuden Ultimate Ninja Storm 3", "Naruto Shippuden Ultimate Ninja Storm 4", "Monster Hunter Rise Sunbreak", "Monster Hunter World Iceborne", "GrandChase Classic", "Jump Force", "Silent Hill 2 Remake", "Assassin's Creed Unity", "Trails in the Sky 1st Chapter", "Metal Gear Solid 3 Snake Eater", "Ori and the Blind Forest", "Sea of Stars", "Medal of Honor 2010", "Crysis", "Ghost of Tsushima", "Mortal Kombat Komplete Edition", "Burnout Paradise Remastered", "Naruto x Boruto Ultimate Ninja Storm Connections", "Stray", "Control Ultimate Edition", "Ryse Son of Rome", "The Witcher 3 Wild Hunt", "MiSide", "DmC Devil May Cry", "Little Nightmares", "Little Nightmares 2", "Reanimal", "The Elder Scrolls V Skyrim Legendary Edition", "Red Dead Redemption", "Red Dead Redemption 2", "Mad Max", "Resident Evil 3 Remake", "Bleach Rebirth of Souls", "Monster Hunter Stories 2 Wings of Ruin", "Monster Hunter Stories", "Slay the Spire 2", "Attack on Titan Wings of Freedom", "The Walking Dead Final Season", "Project Zomboid", "Prototype 2", "Warcraft 3", "Shadow of the Tomb Raider Definitive Edition", "Idate", "Forza Horizon 5", "Forza Horizon 4", "GTA San Andreas", "Assassin's Creed Rogue", "Batman Arkham Knight", "Sekiro Shadows Die Twice", "Need for Speed Carbon", "It Takes Two", "Tekken 8"];
-  function openPcGames() {
-    show(grid, false); show($("pcGamesView"), true);
-    $("gameSearch").value = "";
-    renderPcGames("");
-    window.scrollTo({top:0, behavior:"smooth"});
-  }
-  function renderPcGames(query) {
-    const q = query.trim().toLocaleLowerCase();
-    const filtered = PC_GAMES.filter(name => name.toLocaleLowerCase().includes(q));
-    $("pcGameCount").textContent = `(${filtered.length} / ${PC_GAMES.length})`;
-    $("pcGameList").innerHTML = filtered.length
-      ? filtered.map((name,i) => `<div class="game-entry">${i+1}. ${escapeHtml(name)}</div>`).join("")
-      : '<p class="status">No games match your search.</p>';
-  }
-  $("gameSearch").addEventListener("input", e => renderPcGames(e.target.value));
-  $("backToCategories").addEventListener("click", () => {
-    show($("pcGamesView"), false); show(grid, true);
-  });
-  function activateCategory(card) {
-    if (card && card.textContent.toLowerCase().includes("pc games")) openPcGames();
-  }
-  grid.addEventListener("click", e => activateCategory(e.target.closest(".category")));
-  grid.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") {
-      const card = e.target.closest(".category");
-      if (card) { e.preventDefault(); activateCategory(card); }
-    }
-  });
-
   function message(id, text, isError=false) {
     const el = $(id); el.textContent = text; el.classList.toggle("error", isError);
   }
@@ -164,22 +131,41 @@
       return;
     }
     grid.innerHTML = categories.map(c =>
-      `<article class="category" role="button" tabindex="0" aria-label="Open ${escapeHtml(c.name)}"><span class="game-icon" aria-hidden="true">${iconFor(c.name)}</span><span>${escapeHtml(c.name)}</span></article>`
+      `<button class="category" type="button" data-category="${escapeHtml(c.name)}"><span class="game-icon" aria-hidden="true">${iconFor(c.name)}</span><span>${escapeHtml(c.name)}</span></button>`
     ).join("");
   }
+
+  // Category cards are real buttons: selecting one opens its game-list view.
+  // Add game titles to the matching array below to populate that category.
+  const gamesByCategory = {
+    "PC GAMES": [],
+    "NINTENDO SWITCH GAMES": [], "PS2 GAMES": [], "PSP GAMES": [],
+    "WII U GAMES": [], "3DS GAMES": [], "NDS GAMES": [],
+    "GAMECUBE GAMES": [], "DREAMCAST GAMES": [], "GBA GAMES": [],
+    "ANDROID GAMES": [], "macOS GAMES": []
+  };
+  grid.addEventListener("click", e => {
+    const button = e.target.closest("button[data-category]");
+    if (!button) return;
+    const name = button.dataset.category;
+    const games = gamesByCategory[name] || [];
+    $("gamesHeading").textContent = name;
+    $("gamesList").innerHTML = games.map(game =>
+      `<button class="category" type="button" data-game="${escapeHtml(game)}"><span class="game-icon" aria-hidden="true">🎮</span><span>${escapeHtml(game)}</span></button>`
+    ).join("");
+    show($("gamesEmpty"), games.length === 0);
+    show($("gamesPanel"));
+    $("gamesPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $("closeGames").addEventListener("click", () => show($("gamesPanel"), false));
+  $("gamesList").addEventListener("click", e => {
+    const button = e.target.closest("button[data-game]");
+    if (button) message("publicStatus", `Selected: ${button.dataset.game}`);
+  });
+
   async function loadCategories() {
     if (!supabase) {
-      // Keep the built-in homepage categories available even before Supabase setup.
-      categories = [
-        {id:"pc",name:"PC GAMES"},{id:"switch",name:"NINTENDO SWITCH GAMES"},
-        {id:"ps2",name:"PS2 GAMES"},{id:"psp",name:"PSP GAMES"},
-        {id:"wiiu",name:"WII U GAMES"},{id:"3ds",name:"3DS GAMES"},
-        {id:"nds",name:"NDS GAMES"},{id:"gc",name:"GAMECUBE GAMES"},
-        {id:"dc",name:"DREAMCAST GAMES"},{id:"gba",name:"GBA GAMES"},
-        {id:"android",name:"ANDROID GAMES"},{id:"mac",name:"macOS GAMES"}
-      ];
-      renderPublic();
-      message("publicStatus", "PC games collection ready.");
+      grid.innerHTML = '<p class="status">Connect Supabase to load your live game categories. Follow SETUP.md in the project folder.</p>';
       return;
     }
     const { data, error } = await supabase.from("game_categories").select("id,name,sort_order").order("sort_order").order("name");
@@ -189,9 +175,6 @@
       return;
     }
     categories = data || [];
-    if (!categories.some(c => String(c.name).toLowerCase().includes("pc games"))) {
-      categories.unshift({id:"pc-built-in", name:"PC GAMES"});
-    }
     renderPublic();
     message("publicStatus", `${categories.length} game categories`);
   }
@@ -294,8 +277,7 @@
     loadCategories();
     checkSession();
   } else {
-    loadCategories();
-    message("publicStatus", "PC games collection ready. Secure admin login requires Supabase setup.");
+    message("publicStatus", "Game list is shown. To activate secure admin login and live database updates, configure Supabase and open this site from your GitHub Pages HTTPS link.");
   }
 </script>
 </body>
