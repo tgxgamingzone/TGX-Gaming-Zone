@@ -6,6 +6,40 @@
 
 /* EmulatorHub-inspired library layout: original TGX branding and content */
 .nav{height:68px}.brand{font-size:1rem;letter-spacing:.12em}.hero{display:block;text-align:center;padding:62px 0 38px;max-width:850px;margin:auto}.hero .eyebrow{letter-spacing:.13em}.hero h1{font-size:clamp(2.6rem,7vw,5.3rem);line-height:1.02;letter-spacing:-.045em;margin:18px 0}.hero p{margin:0 auto;max-width:680px;font-size:1.02rem}.hero-actions{justify-content:center}.hero-art{display:none}.stats{justify-content:center;gap:clamp(22px,6vw,72px);margin-top:34px}.stat strong{font-size:1.45rem}.section{padding:26px 0 14px}.section-head{display:block;margin-bottom:15px}.section-head h2{font-size:1.85rem}.section-head .muted{display:block;margin-top:7px;font-size:.88rem}.platforms{display:flex;gap:9px;overflow-x:auto;padding:5px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin}.platform{flex:0 0 auto;min-height:0;min-width:112px;flex-direction:row;gap:8px;border-radius:999px;padding:10px 15px;font-size:.78rem;white-space:nowrap;scroll-snap-align:start;background:#101b2b}.platform .ico{font-size:1rem}.platform:hover,.platform.active{transform:none;box-shadow:0 0 0 2px #36d5ff22;background:#16405a}.library{border:0;border-top:1px solid #ffffff1a;border-radius:0;background:transparent;padding:25px 0 44px;margin:10px 0 22px}.library-top h2{font-size:1.9rem}.count{border:1px solid var(--line);border-radius:999px;padding:7px 12px}.searchrow{margin:19px 0 14px}.search{border-radius:999px;padding:15px 19px;background:#101b2b}.filters{padding-bottom:17px}.filter{border-radius:9px}.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game{border-radius:10px;background:#101b2b;padding:12px 14px}.gameicon{border-radius:50%;width:32px;height:32px;flex-basis:32px}.more{border-radius:999px;padding:11px 20px}.footer{margin-top:15px}.admin-link{border-radius:999px}@media(max-width:700px){.hero{padding:48px 0 30px}.hero h1{font-size:2.65rem}.hero p{font-size:.96rem}.stats{gap:22px}.stat strong{font-size:1.25rem}.section-head h2,.library-top h2{font-size:1.55rem}.platform{min-width:fit-content}.gamegrid{grid-template-columns:1fr}.library{padding-top:23px}.navlinks{gap:10px}}@media(max-width:390px){.navlinks a:first-child{display:none}.hero h1{font-size:2.25rem}.stats{gap:17px}.stat span{font-size:.7rem}}
+
+/* TGX interface refresh — responsive, library-first layout */
+:root{--bg:#070b13;--surface:#0e1725;--surface2:#142238;--line:#243b57;--cyan:#39d7ff;--ink:#f4f8ff;--muted:#91a7c2;--lime:#c3f477}
+body{background:radial-gradient(ellipse at 50% -18%,#183b5b 0,transparent 48%),linear-gradient(180deg,#080d17 0%,#070b13 65%);}
+.nav{position:sticky;top:0;z-index:20;height:66px;background:#080d17eF;backdrop-filter:blur(16px);border-bottom:1px solid #29415d;padding:0 2px}
+.brand{display:flex;align-items:center;gap:10px;font-size:.95rem;letter-spacing:.1em}
+.brand:before{content:'🎮';font-size:1.25rem;filter:drop-shadow(0 0 10px #39d7ff55)}
+.navlinks a{font-weight:750}.admin-link{border-color:#315477;background:#102139}
+.hero{padding:clamp(48px,8vw,90px) 0 42px;max-width:900px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #2c5674;border-radius:999px;padding:8px 13px;background:#102238;color:#8be8ff}
+.hero h1{font-size:clamp(2.65rem,8vw,5.8rem);letter-spacing:-.06em;text-wrap:balance}
+.hero h1 span{background:linear-gradient(90deg,#38d7ff,#9deaff 55%,#c3f477);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(.98rem,2vw,1.12rem);max-width:650px;color:#a7bad1}
+.primary{background:linear-gradient(110deg,#39d7ff,#8beaff);box-shadow:0 8px 25px #20bfe72a;transition:transform .18s,box-shadow .18s}.primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px #20bfe744}
+.ghost{background:#111e30;border-color:#2a4563}.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.stats{border-top:1px solid #ffffff15;border-bottom:1px solid #ffffff15;padding:19px 0;margin-top:35px;justify-content:center}
+.stat{min-width:120px}.stat strong{color:#fff}.stat span{text-transform:uppercase;letter-spacing:.09em;font-size:.68rem}
+#platforms{padding-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end}.section-head h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.035em}
+.platforms{padding:10px 2px 18px;scrollbar-color:#315b7b transparent}
+.platform{border-radius:14px;background:linear-gradient(145deg,#152940,#0d1929);border-color:#294665;min-height:50px;padding:12px 16px;box-shadow:inset 0 1px #ffffff08}
+.platform .ico{font-size:1.12rem}.platform.active{background:linear-gradient(135deg,#15516c,#15344c);border-color:#39d7ff;color:#e8fbff;box-shadow:0 0 0 2px #39d7ff22,0 8px 22px #0005}
+.library{border:1px solid #28415e;border-radius:22px;background:linear-gradient(160deg,#101d2e,#0b1421);padding:clamp(16px,3vw,28px);margin:20px 0 42px;box-shadow:0 18px 50px #0004}
+.library-top{align-items:center}.library-top h2{font-size:clamp(1.65rem,4vw,2.25rem);letter-spacing:-.04em}.count{background:#14263b;color:#b9eaff;border-color:#315879;font-weight:800}
+.search{background:#080f1a;border-color:#2d4b69;padding:16px 19px}.search::placeholder{color:#7188a3}
+.filters{gap:7px;padding:5px 0 17px}.filter{background:#142238;border-color:#29415d;color:#a8bdd4}.filter.active,.filter:hover{background:#39d7ff;color:#06121c;border-color:#39d7ff}
+.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game{min-height:62px;border-radius:13px;padding:12px 14px;background:linear-gradient(110deg,#15263b,#101b2b);border-color:#263f5c;box-shadow:inset 0 1px #ffffff08}
+.game:hover,.game.selected{background:linear-gradient(110deg,#16405a,#14283e);border-color:#39d7ff;transform:translateY(-1px)}
+.gameicon{background:#1b3852;color:#7ee7ff}.empty{background:#0b1523}
+.more{background:#13263b;border-color:#315879}.footer{border-color:#ffffff20}
+.panel{background:#101c2c;border-color:#2b4562}
+@media(max-width:700px){.nav{height:60px}.navlinks{gap:8px}.navlinks a{font-size:.74rem}.admin-link{padding:8px 11px;font-size:.78rem}.hero{padding:43px 0 27px}.hero h1{font-size:clamp(2.45rem,12vw,3.5rem)}.hero-actions{gap:9px}.hero-actions button{flex:1}.stats{gap:12px;justify-content:space-between}.stat{min-width:0;flex:1}.stat strong{font-size:1.15rem}.stat span{font-size:.58rem}.section-head{display:block}.section-head .muted{margin-top:7px}.platforms{margin-right:-12px;padding-right:12px}.platform{min-width:fit-content}.library{border-radius:17px;padding:15px;margin-top:14px}.gamegrid{grid-template-columns:1fr}.game{min-height:58px}.searchrow{margin:15px 0 12px}}
+@media(max-width:380px){.navlinks a:first-child{display:none}.brand{font-size:.82rem}.hero-actions{flex-direction:column}.hero-actions button{width:100%}}
+
 </style></head><body><div class="wrap">
 <nav class="nav"><a class="brand" href="#home">TGX GAMING ZONE</a><div class="navlinks"><a href="#platforms">Platforms</a><a href="#library">Game library</a><button id="adminOpen" class="admin-link" type="button">Admin</button></div></nav>
 <section class="hero" id="home"><div><div class="eyebrow">GAMING COLLECTION · TGX</div><h1>Your next <span>game starts here.</span></h1><p>Your gaming library, all in one place. Browse PC games and console collections, search for a title, and jump straight into your favourites.</p><div class="hero-actions"><button class="primary" id="browseGames" type="button">Browse the game list ↓</button><button class="ghost" id="showPc" type="button">PC games</button></div><div class="stats"><div class="stat"><strong>123</strong><span>PC game titles</span></div><div class="stat"><strong>12</strong><span>Platforms & collections</span></div><div class="stat"><strong>Free</strong><span>To browse</span></div></div></div><div class="hero-art" aria-hidden="true"><div class="controller">🎮</div></div></section>
