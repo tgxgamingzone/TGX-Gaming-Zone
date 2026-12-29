@@ -1,197 +1,49 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d17"><title>TGX Gaming Zone — Game Library</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="TGX Gaming Zone — browse your gaming collection.">
+<title>TGX Gaming Zone | Gaming Collection</title>
 <style>
-:root{color-scheme:dark;--bg:#080d17;--surface:#101b2b;--surface2:#14243a;--line:#263e5d;--cyan:#36d5ff;--ink:#f3f7ff;--muted:#9bb0ca;--lime:#b8f36b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#153552 0,transparent 42%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{font-weight:950;letter-spacing:.08em;color:var(--cyan);font-size:1.12rem}.navlinks{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:var(--cyan)}.admin-link,.ghost{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:750}.hero{padding:65px 0 36px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-weight:850;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem}.hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.98;letter-spacing:-.055em;margin:14px 0 18px}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:620px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.primary{background:var(--cyan);color:#04111b;border:0;border-radius:12px;padding:13px 19px;font-weight:900}.hero-art{min-height:255px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#17314b,#0d1728);display:grid;place-items:center;position:relative;overflow:hidden}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #36d5ff36;border-radius:50%;width:260px;height:260px}.hero-art:after{width:190px;height:190px}.controller{font-size:6rem;filter:drop-shadow(0 12px 20px #0008);z-index:1}.stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:28px}.stat strong{display:block;color:var(--ink);font-size:1.35rem}.stat span{font-size:.78rem;color:var(--muted)}.section{padding:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.section-head h2{font-size:1.7rem;margin:5px 0 0}.muted{color:var(--muted)}.platforms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.platform{min-height:104px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#172b43,#101c2d);color:var(--ink);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:14px 8px;font-weight:850;font-size:.78rem;text-align:center;transition:.18s}.platform .ico{font-size:1.65rem}.platform:hover,.platform.active{border-color:var(--cyan);background:linear-gradient(145deg,#1b4a68,#142c45);transform:translateY(-2px);box-shadow:0 8px 24px #0004}.library{border:1px solid var(--line);background:#0d1726;border-radius:22px;padding:22px;margin:18px 0 44px}.library-top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.library-top h2{margin:0;font-size:1.65rem}.count{color:var(--muted);font-size:.85rem}.searchrow{display:flex;gap:10px;margin:20px 0 14px}.search{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:#080f1b;color:var(--ink);padding:14px 16px;outline:none}.search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #36d5ff18}.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:thin}.filter{white-space:nowrap;border:1px solid var(--line);background:#132238;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:.8rem;font-weight:800}.filter.active,.filter:hover{color:#06131d;background:var(--cyan);border-color:var(--cyan)}.gamegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.game{min-width:0;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #263e5d;background:linear-gradient(110deg,#15263c,#101b2b);border-radius:13px;padding:13px;color:var(--ink);font-weight:750;line-height:1.35;transition:.15s}.game:hover,.game.selected{border-color:var(--cyan);background:#19334d}.gameicon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#203d58;color:var(--cyan)}.game span:last-child{overflow-wrap:anywhere}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.more{display:block;margin:18px auto 0}.footer{border-top:1px solid #ffffff14;padding:26px 0 38px;color:var(--muted);font-size:.82rem;text-align:center}.hidden{display:none!important}.panel{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.panel h2{margin-top:0;color:var(--cyan)}.field{display:grid;gap:6px;margin:12px 0}.field label,.small{color:var(--muted);font-size:.85rem}.field input{padding:12px;border-radius:9px;border:1px solid var(--line);background:#080f1b;color:var(--ink);width:100%}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{flex:1;min-width:180px}.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff16}.item-actions{display:flex;gap:8px}.notice{padding:12px;background:#10283a;border-radius:10px;color:#b9eaff}.status{color:var(--muted);font-size:.86rem}.error{color:#ff9aaa}
-@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:46px}.hero-art{min-height:180px}.platforms{grid-template-columns:repeat(3,minmax(0,1fr))}.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.wrap{width:min(100% - 24px,1120px)}.nav{height:62px}.navlinks{gap:12px;font-size:.78rem}.hero{padding:38px 0 24px}.hero h1{font-size:2.8rem}.hero-art{display:none}.platforms{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.platform{min-height:94px}.library{padding:15px;border-radius:17px}.gamegrid{grid-template-columns:1fr}.section-head h2{font-size:1.4rem}}
-
-/* EmulatorHub-inspired library layout: original TGX branding and content */
-.nav{height:68px}.brand{font-size:1rem;letter-spacing:.12em}.hero{display:block;text-align:center;padding:62px 0 38px;max-width:850px;margin:auto}.hero .eyebrow{letter-spacing:.13em}.hero h1{font-size:clamp(2.6rem,7vw,5.3rem);line-height:1.02;letter-spacing:-.045em;margin:18px 0}.hero p{margin:0 auto;max-width:680px;font-size:1.02rem}.hero-actions{justify-content:center}.hero-art{display:none}.stats{justify-content:center;gap:clamp(22px,6vw,72px);margin-top:34px}.stat strong{font-size:1.45rem}.section{padding:26px 0 14px}.section-head{display:block;margin-bottom:15px}.section-head h2{font-size:1.85rem}.section-head .muted{display:block;margin-top:7px;font-size:.88rem}.platforms{display:flex;gap:9px;overflow-x:auto;padding:5px 2px 14px;scroll-snap-type:x proximity;scrollbar-width:thin}.platform{flex:0 0 auto;min-height:0;min-width:112px;flex-direction:row;gap:8px;border-radius:999px;padding:10px 15px;font-size:.78rem;white-space:nowrap;scroll-snap-align:start;background:#101b2b}.platform .ico{font-size:1rem}.platform:hover,.platform.active{transform:none;box-shadow:0 0 0 2px #36d5ff22;background:#16405a}.library{border:0;border-top:1px solid #ffffff1a;border-radius:0;background:transparent;padding:25px 0 44px;margin:10px 0 22px}.library-top h2{font-size:1.9rem}.count{border:1px solid var(--line);border-radius:999px;padding:7px 12px}.searchrow{margin:19px 0 14px}.search{border-radius:999px;padding:15px 19px;background:#101b2b}.filters{padding-bottom:17px}.filter{border-radius:9px}.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game{border-radius:10px;background:#101b2b;padding:12px 14px}.gameicon{border-radius:50%;width:32px;height:32px;flex-basis:32px}.more{border-radius:999px;padding:11px 20px}.footer{margin-top:15px}.admin-link{border-radius:999px}@media(max-width:700px){.hero{padding:48px 0 30px}.hero h1{font-size:2.65rem}.hero p{font-size:.96rem}.stats{gap:22px}.stat strong{font-size:1.25rem}.section-head h2,.library-top h2{font-size:1.55rem}.platform{min-width:fit-content}.gamegrid{grid-template-columns:1fr}.library{padding-top:23px}.navlinks{gap:10px}}@media(max-width:390px){.navlinks a:first-child{display:none}.hero h1{font-size:2.25rem}.stats{gap:17px}.stat span{font-size:.7rem}}
-
-/* TGX interface refresh — responsive, library-first layout */
-:root{--bg:#070b13;--surface:#0e1725;--surface2:#142238;--line:#243b57;--cyan:#39d7ff;--ink:#f4f8ff;--muted:#91a7c2;--lime:#c3f477}
-body{background:radial-gradient(ellipse at 50% -18%,#183b5b 0,transparent 48%),linear-gradient(180deg,#080d17 0%,#070b13 65%);}
-.nav{position:sticky;top:0;z-index:20;height:66px;background:#080d17eF;backdrop-filter:blur(16px);border-bottom:1px solid #29415d;padding:0 2px}
-.brand{display:flex;align-items:center;gap:10px;font-size:.95rem;letter-spacing:.1em}
-.brand:before{content:'🎮';font-size:1.25rem;filter:drop-shadow(0 0 10px #39d7ff55)}
-.navlinks a{font-weight:750}.admin-link{border-color:#315477;background:#102139}
-.hero{padding:clamp(48px,8vw,90px) 0 42px;max-width:900px}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #2c5674;border-radius:999px;padding:8px 13px;background:#102238;color:#8be8ff}
-.hero h1{font-size:clamp(2.65rem,8vw,5.8rem);letter-spacing:-.06em;text-wrap:balance}
-.hero h1 span{background:linear-gradient(90deg,#38d7ff,#9deaff 55%,#c3f477);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:clamp(.98rem,2vw,1.12rem);max-width:650px;color:#a7bad1}
-.primary{background:linear-gradient(110deg,#39d7ff,#8beaff);box-shadow:0 8px 25px #20bfe72a;transition:transform .18s,box-shadow .18s}.primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px #20bfe744}
-.ghost{background:#111e30;border-color:#2a4563}.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
-.stats{border-top:1px solid #ffffff15;border-bottom:1px solid #ffffff15;padding:19px 0;margin-top:35px;justify-content:center}
-.stat{min-width:120px}.stat strong{color:#fff}.stat span{text-transform:uppercase;letter-spacing:.09em;font-size:.68rem}
-#platforms{padding-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end}.section-head h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.035em}
-.platforms{padding:10px 2px 18px;scrollbar-color:#315b7b transparent}
-.platform{border-radius:14px;background:linear-gradient(145deg,#152940,#0d1929);border-color:#294665;min-height:50px;padding:12px 16px;box-shadow:inset 0 1px #ffffff08}
-.platform .ico{font-size:1.12rem}.platform.active{background:linear-gradient(135deg,#15516c,#15344c);border-color:#39d7ff;color:#e8fbff;box-shadow:0 0 0 2px #39d7ff22,0 8px 22px #0005}
-.library{border:1px solid #28415e;border-radius:22px;background:linear-gradient(160deg,#101d2e,#0b1421);padding:clamp(16px,3vw,28px);margin:20px 0 42px;box-shadow:0 18px 50px #0004}
-.library-top{align-items:center}.library-top h2{font-size:clamp(1.65rem,4vw,2.25rem);letter-spacing:-.04em}.count{background:#14263b;color:#b9eaff;border-color:#315879;font-weight:800}
-.search{background:#080f1a;border-color:#2d4b69;padding:16px 19px}.search::placeholder{color:#7188a3}
-.filters{gap:7px;padding:5px 0 17px}.filter{background:#142238;border-color:#29415d;color:#a8bdd4}.filter.active,.filter:hover{background:#39d7ff;color:#06121c;border-color:#39d7ff}
-.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.game{min-height:62px;border-radius:13px;padding:12px 14px;background:linear-gradient(110deg,#15263b,#101b2b);border-color:#263f5c;box-shadow:inset 0 1px #ffffff08}
-.game:hover,.game.selected{background:linear-gradient(110deg,#16405a,#14283e);border-color:#39d7ff;transform:translateY(-1px)}
-.gameicon{background:#1b3852;color:#7ee7ff}.empty{background:#0b1523}
-.more{background:#13263b;border-color:#315879}.footer{border-color:#ffffff20}
-.panel{background:#101c2c;border-color:#2b4562}
-@media(max-width:700px){.nav{height:60px}.navlinks{gap:8px}.navlinks a{font-size:.74rem}.admin-link{padding:8px 11px;font-size:.78rem}.hero{padding:43px 0 27px}.hero h1{font-size:clamp(2.45rem,12vw,3.5rem)}.hero-actions{gap:9px}.hero-actions button{flex:1}.stats{gap:12px;justify-content:space-between}.stat{min-width:0;flex:1}.stat strong{font-size:1.15rem}.stat span{font-size:.58rem}.section-head{display:block}.section-head .muted{margin-top:7px}.platforms{margin-right:-12px;padding-right:12px}.platform{min-width:fit-content}.library{border-radius:17px;padding:15px;margin-top:14px}.gamegrid{grid-template-columns:1fr}.game{min-height:58px}.searchrow{margin:15px 0 12px}}
-@media(max-width:380px){.navlinks a:first-child{display:none}.brand{font-size:.82rem}.hero-actions{flex-direction:column}.hero-actions button{width:100%}}
-
-</style></head><body><div class="wrap">
-<nav class="nav"><a class="brand" href="#home">TGX GAMING ZONE</a><div class="navlinks"><a href="#platforms">Platforms</a><a href="#library">Game library</a><button id="adminOpen" class="admin-link" type="button">Admin</button></div></nav>
-<section class="hero" id="home"><div><div class="eyebrow">GAMING COLLECTION · TGX</div><h1>Your next <span>game starts here.</span></h1><p>Your gaming library, all in one place. Browse PC games and console collections, search for a title, and jump straight into your favourites.</p><div class="hero-actions"><button class="primary" id="browseGames" type="button">Browse the game list ↓</button><button class="ghost" id="showPc" type="button">PC games</button></div><div class="stats"><div class="stat"><strong>123</strong><span>PC game titles</span></div><div class="stat"><strong>12</strong><span>Platforms & collections</span></div><div class="stat"><strong>Free</strong><span>To browse</span></div></div></div><div class="hero-art" aria-hidden="true"><div class="controller">🎮</div></div></section>
-<section class="section" id="platforms"><div class="section-head"><div><div class="eyebrow">Pick a platform</div><h2>The game library</h2></div><span class="muted">Choose a collection to explore</span></div><div id="categoryGrid" class="platforms">
-<button class="platform active" data-category="PC GAMES"><span class="ico">🖥️</span>PC GAMES</button><button class="platform" data-category="NINTENDO SWITCH GAMES"><span class="ico">🎮</span>NINTENDO SWITCH GAMES</button><button class="platform" data-category="PS2 GAMES"><span class="ico">🎮</span>PS2 GAMES</button><button class="platform" data-category="PSP GAMES"><span class="ico">🎮</span>PSP GAMES</button><button class="platform" data-category="WII U GAMES"><span class="ico">🎮</span>WII U GAMES</button><button class="platform" data-category="3DS GAMES"><span class="ico">🎮</span>3DS GAMES</button><button class="platform" data-category="NDS GAMES"><span class="ico">🎮</span>NDS GAMES</button><button class="platform" data-category="GAMECUBE GAMES"><span class="ico">🎮</span>GAMECUBE GAMES</button><button class="platform" data-category="DREAMCAST GAMES"><span class="ico">🎮</span>DREAMCAST GAMES</button><button class="platform" data-category="GBA GAMES"><span class="ico">🕹️</span>GBA GAMES</button><button class="platform" data-category="ANDROID GAMES"><span class="ico">📱</span>ANDROID GAMES</button><button class="platform" data-category="macOS GAMES"><span class="ico">🍎</span>macOS GAMES</button></div></section>
-<section class="library" id="library"><div class="library-top"><div><div class="eyebrow">Find your game.</div><h2 id="gamesHeading">PC GAMES</h2></div><div class="count" id="gameCount">123 games</div></div><div class="searchrow"><input id="gameSearch" class="search" type="search" placeholder="Search games" aria-label="Search games"></div><div class="filters" id="letterFilters"><button class="filter active" data-letter="all">All</button><button class="filter" data-letter="0-9">0–9</button><button class="filter" data-letter="A">A</button><button class="filter" data-letter="B">B</button><button class="filter" data-letter="C">C</button><button class="filter" data-letter="D">D</button><button class="filter" data-letter="E">E</button><button class="filter" data-letter="F">F</button><button class="filter" data-letter="G">G</button><button class="filter" data-letter="H">H</button><button class="filter" data-letter="I">I</button><button class="filter" data-letter="J">J</button><button class="filter" data-letter="K">K</button><button class="filter" data-letter="L">L</button><button class="filter" data-letter="M">M</button><button class="filter" data-letter="N">N</button><button class="filter" data-letter="O">O</button><button class="filter" data-letter="P">P</button><button class="filter" data-letter="Q">Q</button><button class="filter" data-letter="R">R</button><button class="filter" data-letter="S">S</button><button class="filter" data-letter="T">T</button><button class="filter" data-letter="U">U</button><button class="filter" data-letter="V">V</button><button class="filter" data-letter="W">W</button><button class="filter" data-letter="X">X</button><button class="filter" data-letter="Y">Y</button><button class="filter" data-letter="Z">Z</button></div><div class="gamegrid" id="gamesList"></div><div class="empty hidden" id="gamesEmpty">No games match your search in this collection.</div><button class="ghost more hidden" id="showMore" type="button">Show more games</button></section>
-<div id="publicStatus" class="status" aria-live="polite"></div>
-<section id="loginPanel" class="panel hidden"><div class="row" style="justify-content:space-between"><h2>Admin Login</h2><button id="closeLogin" class="ghost" type="button">Close</button></div><p class="small">Sign in with the administrator account configured in your Supabase project.</p><form id="loginForm"><div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button class="primary" type="submit">Sign in</button></form><div id="loginMessage" class="status"></div></section>
-<section id="adminPanel" class="panel hidden"><div class="row" style="justify-content:space-between"><h2>Admin Control Panel</h2><button id="logout" class="ghost" type="button">Sign out</button></div><p id="adminIdentity" class="small"></p><div class="notice">Changes are saved to your hosted database and appear on the public category list.</div><form id="categoryForm"><input id="categoryId" type="hidden"><div class="field"><label for="categoryName">Category name</label><input id="categoryName" maxlength="70" placeholder="e.g. PC GAMES" required></div><div class="row"><button id="saveCategory" class="primary" type="submit">Add category</button><button id="cancelEdit" class="ghost hidden" type="button">Cancel edit</button></div></form><h3>Manage categories</h3><div id="adminList"></div><p class="small">Admin access is enforced by Supabase Auth and database Row Level Security.</p><div id="adminMessage" class="status"></div></section>
-<footer class="footer">© TGX GAMING ZONE · Game titles belong to their respective owners.</footer></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";const configured=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&!SUPABASE_ANON_KEY.includes('YOUR_');const supabase=configured&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;const $=id=>document.getElementById(id);const grid=$('categoryGrid');const categories=[...grid.querySelectorAll('[data-category]')].map((b,i)=>({id:'local-'+i,name:b.dataset.category,sort_order:i}));
-const gamesByCategory = {
-    "PC GAMES": [
-      "Assassin's Creed Odyssey",
-      "Assassin's Creed Brotherhood",
-      "Assassin's Creed III",
-      "Assassin's Creed IV: Black Flag",
-      "Assassin's Creed Origins",
-      "Hitman (2016) GOTY",
-      "Terminator 2D: No Fate",
-      "Alan Wake Remastered",
-      "Bully",
-      "Dead Space Remake",
-      "Dead Space 2",
-      "Devil May Cry 4 Special Edition",
-      "Devil May Cry 5",
-      "Euro Truck Simulator 2",
-      "F.E.A.R. 1, 2 & 3 Complete Edition",
-      "F.E.A.R. Platinum",
-      "Grand Theft Auto IV",
-      "Grand Theft Auto V",
-      "Just Cause 2",
-      "Just Cause 3",
-      "Just Cause 4 Complete Edition",
-      "Need for Speed: Most Wanted (2012)",
-      "One Piece: Pirate Warriors 3",
-      "Resident Evil 2 Remake",
-      "Resident Evil 4 Remake",
-      "Resident Evil 5",
-      "Resident Evil 6",
-      "Street Fighter V: Champion Edition",
-      "The Legend of Korra",
-      "NieR: Automata",
-      "BioShock 2 Remastered",
-      "Borderlands 2",
-      "Tomb Raider GOTY",
-      "Call of Duty: Modern Warfare 2",
-      "Call of Duty: Black Ops III",
-      "Call of Duty: Advanced Warfare",
-      "Call of Duty 2",
-      "Left 4 Dead 2",
-      "NBA 2K27",
-      "Far Cry 3",
-      "Far Cry 4",
-      "Far Cry 5",
-      "Far Cry 2",
-      "Call of Duty: World at War",
-      "God of War Ragnarök",
-      "God of War (2018)",
-      "Dragon Ball: Sparking! ZERO",
-      "The Evil Within 2",
-      "The Amazing Spider-Man 2",
-      "The Amazing Spider-Man",
-      "Tekken 7",
-      "Final Fantasy VII Rebirth",
-      "Final Fantasy VII Remake Intergrade",
-      "Hitman: Absolution",
-      "Dragon's Dogma: Dark Arisen",
-      "Prince of Persia (2008)",
-      "DiRT 3 Complete Edition",
-      "Need for Speed: Shift",
-      "Sonic Generations",
-      "Resident Evil 4: Ultimate HD Edition",
-      "Watch Dogs",
-      "Counter-Strike: Condition Zero",
-      "Resident Evil Revelations 2",
-      "Need for Speed Rivals",
-      "Rise of the Tomb Raider",
-      "Black Mesa Definitive Edition",
-      "Alien vs. Predator",
-      "Max Payne 3",
-      "Sleeping Dogs: Definitive Edition",
-      "Cyberpunk 2077",
-      "World War Z: Aftermath",
-      "Naruto Shippuden: Ultimate Ninja Storm 3",
-      "Naruto Shippuden: Ultimate Ninja Storm 4",
-      "Monster Hunter Rise: Sunbreak",
-      "Monster Hunter World: Iceborne",
-      "GrandChase Classic",
-      "Jump Force",
-      "Silent Hill 2 Remake",
-      "Assassin's Creed Unity",
-      "Trails in the Sky 1st Chapter",
-      "Metal Gear Solid 3: Snake Eater",
-      "Ori and the Blind Forest",
-      "Sea of Stars",
-      "Medal of Honor (2010)",
-      "Crysis",
-      "Ghost of Tsushima",
-      "Mortal Kombat: Komplete Edition",
-      "Burnout Paradise Remastered",
-      "Naruto x Boruto: Ultimate Ninja Storm Connections",
-      "Stray",
-      "Control Ultimate Edition",
-      "Ryse: Son of Rome",
-      "The Witcher 3: Wild Hunt",
-      "MiSide",
-      "DmC: Devil May Cry",
-      "Little Nightmares",
-      "Little Nightmares II",
-      "Reanimal",
-      "The Elder Scrolls V: Skyrim Legendary Edition",
-      "Red Dead Redemption",
-      "Red Dead Redemption 2",
-      "Mad Max",
-      "Resident Evil 3 Remake",
-      "Bleach: Rebirth of Souls",
-      "Monster Hunter Stories 2: Wings of Ruin",
-      "Monster Hunter Stories",
-      "Slay the Spire 2",
-      "Attack on Titan: Wings of Freedom",
-      "The Walking Dead: The Final Season",
-      "Project Zomboid",
-      "Prototype 2",
-      "Warcraft III",
-      "Shadow of the Tomb Raider Definitive Edition",
-      "Idate",
-      "Forza Horizon 5",
-      "Forza Horizon 4",
-      "Grand Theft Auto: San Andreas",
-      "Assassin's Creed Rogue",
-      "Batman: Arkham Knight",
-      "Sekiro: Shadows Die Twice",
-      "Need for Speed: Carbon",
-      "It Takes Two",
-      "Tekken 8"
-    ],
-    "NINTENDO SWITCH GAMES": [], "PS2 GAMES": [], "PSP GAMES": [],
-    "WII U GAMES": [], "3DS GAMES": [], "NDS GAMES": [],
-    "GAMECUBE GAMES": [], "DREAMCAST GAMES": [], "GBA GAMES": [],
-    "ANDROID GAMES": [], "macOS GAMES": []
-  };
-let selectedCategory='PC GAMES',letter='all',visibleLimit=36;
-function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}function show(el,on=true){el.classList.toggle('hidden',!on)}function message(id,t,err=false){const el=$(id);if(el){el.textContent=t;el.classList.toggle('error',err)}}
-function renderGames(){const all=gamesByCategory[selectedCategory]||[];const q=$('gameSearch').value.trim().toLowerCase();let list=all.filter(n=>n.toLowerCase().includes(q));if(letter==='0-9')list=list.filter(n=>/^\d/.test(n));else if(letter!=='all')list=list.filter(n=>n.toUpperCase().startsWith(letter));$('gameCount').textContent=`${list.length} ${list.length===1?'game':'games'}`;$('gamesHeading').textContent=selectedCategory;$('gamesList').innerHTML=list.slice(0,visibleLimit).map((n,i)=>`<button class="game" type="button" data-game="${escapeHtml(n)}"><span class="gameicon">🎮</span><span>${escapeHtml(n)}</span></button>`).join('');show($('gamesEmpty'),list.length===0);show($('showMore'),list.length>visibleLimit);$('showMore').textContent=`Show more games (${list.length-visibleLimit} remaining)`;}
-function selectCategory(name){selectedCategory=name;letter='all';visibleLimit=36;grid.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===name));$('gameSearch').value='';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.letter==='all'));renderGames();$('library').scrollIntoView({behavior:'smooth',block:'start'});}
-grid.addEventListener('click',e=>{const b=e.target.closest('button[data-category]');if(b)selectCategory(b.dataset.category)});$('gameSearch').addEventListener('input',()=>{visibleLimit=36;renderGames()});$('letterFilters').addEventListener('click',e=>{const b=e.target.closest('[data-letter]');if(!b)return;letter=b.dataset.letter;visibleLimit=36;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderGames()});$('showMore').addEventListener('click',()=>{visibleLimit+=36;renderGames()});$('browseGames').addEventListener('click',()=>$('library').scrollIntoView({behavior:'smooth'}));$('showPc').addEventListener('click',()=>selectCategory('PC GAMES'));$('gamesList').addEventListener('click',e=>{const b=e.target.closest('[data-game]');if(b){document.querySelectorAll('.game.selected').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');message('publicStatus',`Selected: ${b.dataset.game}`)}});renderGames();
-
-async function loadCategories(){if(!supabase)return;const{data,error}=await supabase.from('game_categories').select('id,name,sort_order').order('sort_order').order('name');if(error){message('publicStatus','Database unavailable — built-in collections are still available.',true);return}for(const c of data||[]){if(!categories.some(x=>x.name.toUpperCase()===c.name.toUpperCase()))categories.push(c)}renderAdminList()}
-function renderAdminList(){$('adminList').innerHTML=categories.map(c=>`<div class="item"><strong>${escapeHtml(c.name)}</strong><div class="item-actions"><button class="ghost" data-edit="${escapeHtml(c.id)}">Edit</button><button class="ghost" data-delete="${escapeHtml(c.id)}">Delete</button></div></div>`).join('')||'<p class="small">No categories yet.</p>'}
-async function checkSession(){if(!supabase)return;const{data:{session}}=await supabase.auth.getSession();if(!session){show($('adminPanel'),false);return}const{data,error}=await supabase.rpc('is_admin');if(error||data!==true){show($('adminPanel'),false);await supabase.auth.signOut();message('loginMessage','This account is not authorized as an admin.',true);return}show($('loginPanel'),false);show($('adminPanel'),true);$('adminIdentity').textContent=`Signed in as ${session.user.email}`;await loadCategories()}
-$('adminOpen').addEventListener('click',async()=>{if(!supabase){show($('loginPanel'));message('loginMessage','Supabase is not configured. Add your project URL and publishable key to index.html to enable secure admin login.',true);$('loginPanel').scrollIntoView({behavior:'smooth'});return}const{data:{session}}=await supabase.auth.getSession();if(session)await checkSession();else show($('loginPanel'));$('loginPanel').scrollIntoView({behavior:'smooth'})});$('closeLogin').addEventListener('click',()=>show($('loginPanel'),false));$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!supabase)return;const{error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){message('loginMessage',error.message,true);return}await checkSession()});$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();show($('adminPanel'),false);message('publicStatus','Signed out.')});$('categoryForm').addEventListener('submit',async e=>{e.preventDefault();if(!supabase)return;const id=$('categoryId').value,name=$('categoryName').value.trim().toUpperCase();const result=id?await supabase.from('game_categories').update({name}).eq('id',id):await supabase.from('game_categories').insert({name,sort_order:categories.length+1});if(result.error){message('adminMessage',result.error.message,true);return}$('categoryId').value='';$('categoryName').value='';$('saveCategory').textContent='Add category';show($('cancelEdit'),false);message('adminMessage','Category saved.');await loadCategories()});$('cancelEdit').addEventListener('click',()=>{$('categoryId').value='';$('categoryName').value='';$('saveCategory').textContent='Add category';show($('cancelEdit'),false)});$('adminList').addEventListener('click',async e=>{const id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;if(e.target.dataset.edit){const c=categories.find(x=>String(x.id)===id);if(!c)return;$('categoryId').value=c.id;$('categoryName').value=c.name;$('saveCategory').textContent='Save changes';show($('cancelEdit'));return}if(confirm('Delete this category from the database?')){const{error}=await supabase.from('game_categories').delete().eq('id',id);if(error){message('adminMessage',error.message,true);return}categories.splice(categories.findIndex(x=>String(x.id)===id),1);renderAdminList();message('adminMessage','Category deleted.')}});
-if(supabase){supabase.auth.onAuthStateChange((_e,session)=>{if(!session)show($('adminPanel'),false)});loadCategories();checkSession()}else message('publicStatus','Browse the built-in library instantly. Secure admin login can be enabled by configuring Supabase.');
-</script></body></html>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#14233a;--line:#233b5d;--text:#edf5ff;--muted:#91a7c3;--cyan:#28d7f5;--blue:#398cff;--shadow:0 18px 50px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#15385a 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.shell{width:min(1180px,calc(100% - 36px));margin:auto}.topbar{height:76px;border-bottom:1px solid #23334a;background:#080d18e8;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}.topinner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:900;letter-spacing:.06em}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#06111f;font-size:23px;box-shadow:0 0 28px #28d7f544}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.23em;margin-top:2px}.nav{display:flex;align-items:center;gap:8px}.nav button,.outline{background:transparent;border:1px solid transparent;color:var(--muted);padding:10px 14px;border-radius:10px}.nav button:hover,.nav button.active{color:var(--text);background:#17263b;border-color:var(--line)}.admin{border:1px solid #285078!important;color:#bceeff!important}
+.hero{padding:54px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:14px 0 16px;letter-spacing:-.045em}.hero h1 span{color:var(--cyan)}.hero p{max-width:570px;color:var(--muted);line-height:1.7;margin:0}.hero-art{min-height:220px;border:1px solid #285078;border-radius:24px;background:linear-gradient(145deg,#173656,#0d1728 70%);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #35d9f533;border-radius:50%;width:260px;height:260px}.hero-art:after{width:180px;height:180px}.hero-icon{font-size:92px;filter:drop-shadow(0 0 24px #28d7f566);z-index:1}.hero-tag{position:absolute;bottom:18px;right:20px;color:#9fb8d5;font-size:11px;letter-spacing:.2em;font-weight:800}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.stat{border:1px solid var(--line);background:#0e1929;padding:11px 15px;border-radius:12px;color:var(--muted);font-size:12px}.stat strong{color:var(--text);font-size:16px;margin-right:5px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:22px 0 16px}.sectionhead h2{margin:0;font-size:22px}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}.platforms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.platform{min-height:112px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(145deg,#172a43,#101a2a);color:var(--text);transition:.18s;display:flex;flex-direction:column;justify-content:space-between}.platform:hover{transform:translateY(-3px);border-color:#2bcff0;box-shadow:0 10px 28px #00c9ff17}.platform.selected{background:linear-gradient(145deg,#15506b,#12304c);border-color:var(--cyan);box-shadow:inset 0 0 0 1px #28d7f566}.platform .emoji{font-size:25px}.platform b{font-size:12px;letter-spacing:.04em}.platform small{color:#9db2cd;font-size:11px}
+.library{margin:34px 0 70px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#101c2e,#0c1422);padding:22px;box-shadow:var(--shadow)}.librarytop{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.librarytop h2{margin:0;font-size:24px}.librarytop p{margin:5px 0 0;color:var(--muted);font-size:13px}.searchwrap{position:relative;min-width:min(100%,310px)}.searchwrap input{width:100%;background:#080f1c;border:1px solid #294365;border-radius:12px;color:var(--text);padding:13px 15px 13px 42px;outline:none}.searchwrap input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #28d7f522}.searchwrap span{position:absolute;left:14px;top:10px;color:var(--muted);font-size:19px}.filters{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:18px 0 12px;scrollbar-width:thin}.letter{flex:0 0 auto;border:1px solid #263e5e;background:#0c1727;color:#9db2cd;border-radius:8px;min-width:31px;height:32px;font-size:11px;font-weight:800}.letter:hover,.letter.active{background:#16425c;color:#dffaff;border-color:var(--cyan)}.gamegrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.game{min-height:72px;text-align:left;border:1px solid #233c5c;border-radius:12px;background:linear-gradient(145deg,#172943,#101b2c);color:var(--text);padding:12px;display:flex;align-items:center;gap:10px;transition:.16s}.game:hover{border-color:var(--cyan);background:#18334b;transform:translateY(-2px)}.game .disc{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#1a3b58;color:var(--cyan);display:grid;place-items:center;font-size:14px}.game b{font-size:12px;line-height:1.35;font-weight:700}.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.footer{border-top:1px solid #1d3049;padding:24px 0 36px;color:#7890ad;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.modal{position:fixed;inset:0;background:#020611c9;display:none;place-items:center;padding:20px;z-index:30}.modal.open{display:grid}.modalbox{width:min(440px,100%);background:#111e31;border:1px solid #315579;border-radius:18px;padding:24px;box-shadow:var(--shadow)}.modalbox h3{margin:0 0 8px}.modalbox p{color:var(--muted);line-height:1.6}.modalbox button{background:#1b3a56;border:1px solid #32718e;color:white;padding:10px 16px;border-radius:10px}
+@media(max-width:900px){.platforms{grid-template-columns:repeat(4,minmax(0,1fr))}.gamegrid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:1fr .7fr}}@media(max-width:620px){.shell{width:min(100% - 24px,1180px)}.topbar{height:64px}.brandmark{width:36px;height:36px}.nav button:not(.admin){display:none}.hero{padding:36px 0 22px;grid-template-columns:1fr}.hero-art{min-height:145px}.hero-icon{font-size:65px}.platforms{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.platform{min-height:98px;padding:12px}.platform b{font-size:10px}.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game{min-height:68px;padding:9px}.game b{font-size:11px}.library{padding:15px;margin-top:25px}.searchwrap{width:100%;min-width:0}.sectionhead h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="shell topinner"><a class="brand" href="#home"><span class="brandmark">✦</span><span>TGX GAMING ZONE<small>GAMING COLLECTION</small></span></a><nav class="nav"><button class="active" onclick="goHome()">Home</button><button onclick="openPlatform('PC GAMES')">Games</button><button class="admin" onclick="showAdminInfo()">Admin</button></nav></div></header>
+<main class="shell" id="home">
+<section class="hero"><div><div class="eyebrow">Your games. Your collection.</div><h1>LEVEL UP YOUR<br><span>GAME LIBRARY.</span></h1><p>Explore the TGX Gaming Zone collection. Choose a platform, search your titles, and find your next adventure.</p><div class="stats"><div class="stat"><strong id="totalCount">0</strong> PC titles</div><div class="stat"><strong>12</strong> platforms</div><div class="stat"><strong>6×6</strong> game grid</div></div></div><div class="hero-art"><div class="hero-icon">🎮</div><div class="hero-tag">TGX • PLAY MORE</div></div></section>
+<section><div class="sectionhead"><div><h2>Browse platforms</h2><p>Select a collection to explore its games.</p></div></div><div class="platforms" id="platforms"></div></section>
+<section class="library" id="library"><div class="librarytop"><div><h2 id="libraryTitle">PC Games</h2><p id="librarySub">Browse the complete PC collection.</p></div><label class="searchwrap"><span>⌕</span><input id="search" type="search" placeholder="Search games..." autocomplete="off"></label></div><div class="filters" id="letters" aria-label="Filter games alphabetically"></div><div class="gamegrid" id="gameGrid"></div></section>
+</main>
+<footer class="shell footer"><span>© <span id="year"></span> TGX Gaming Zone</span><span>Gaming collection • Built for players</span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><h3 id="modalTitle">Game selected</h3><p id="modalText"></p><button onclick="closeModal()">Close</button></div></div>
+<script>
+const pcGames = [
+"Assassins Creed Odyssey","Assassins Creed Brotherhood","Assassins Creed 3","Assassins Creed 4 Black Flag","Assassins Creed Origins","Hitman 2016 GOTY","Terminator 2D No Fate","Alan Wake Remastered","Bully","Dead Space Remake","Dead Space 2","Devil May Cry 4 Special Edition","Devil May Cry 5","Euro Truck Simulator 2","FEAR 1 2 3 Complete Edition","FEAR Platinum","GTA IV","GTA V","Just Cause 2","Just Cause 3","Just Cause 4 Complete Edition","Need for Speed Most Wanted 2012","One Piece Pirate Warriors 3","Resident Evil 2 Remake","Resident Evil 4 Remake","Resident Evil 5","Resident Evil 6","Street Fighter V Champion Edition","The Legend of Korra","NieR: Automata","BioShock 2 Remastered","Borderlands 2","Tomb Raider GOTY","Call of Duty Modern Warfare 2","Call of Duty Black Ops 3","Call of Duty Advanced Warfare","Call of Duty 2","Left 4 Dead 2","NBA 2K27","Far Cry 3","Far Cry 4","Far Cry 5","Far Cry 2","Call of Duty World at War","God of War Ragnarok","God of War 2018","Dragon Ball Sparking Zero","The Evil Within 2","The Amazing Spider-Man 2","The Amazing Spider-Man","Tekken 7","Final Fantasy VII Rebirth","Final Fantasy VII Remake Intergrade","Hitman Absolution","Dragon's Dogma Dark Arisen","Prince of Persia 2008","DiRT 3 Complete Edition","Need for Speed Shift","Sonic Generations","Resident Evil 4 Ultimate HD Edition","Watch Dogs 1","Counter-Strike Condition Zero","Resident Evil Revelations 2","Need for Speed Rivals","Rise of the Tomb Raider","Black Mesa Definitive Edition","Alien vs Predator","Max Payne 3","Sleeping Dogs Definitive Edition","Cyberpunk 2077","World War Z Aftermath","Naruto Shippuden Ultimate Ninja Storm 3","Naruto Shippuden Ultimate Ninja Storm 4","Monster Hunter Rise Sunbreak","Monster Hunter World Iceborne","GrandChase Classic","Jump Force","Silent Hill 2 Remake","Assassins Creed Unity","Trails in the Sky 1st Chapter","Metal Gear Solid 3 Snake Eater","Ori and the Blind Forest","Sea of Stars","Medal of Honor 2010","Crysis","Ghost of Tsushima","Mortal Kombat Complete Edition","Burnout Paradise Remastered","Naruto x Boruto Ultimate Ninja Storm Connections","Stray","Control Ultimate Edition","Ryse Son of Rome","The Witcher 3 Wild Hunt","MiSide","DMC Devil May Cry","Little Nightmares","Little Nightmares 2","Reanimal","The Elder Scrolls V Skyrim Legendary Edition","Red Dead Redemption","Red Dead Redemption 2","Mad Max","Resident Evil 3 Remake","Bleach Rebirth of Souls","Monster Hunter Stories 2 Wings of Ruin","Monster Hunter Stories","Slay the Spire 2","Attack on Titan Wings of Freedom","The Walking Dead Final Season","Project Zomboid","Prototype 2","Warcraft 3","Shadow of the Tomb Raider Definitive Edition","Idate","Forza Horizon 5","Forza Horizon 4","GTA San Andreas","Assassins Creed Rogue","Batman Arkham Knight","Sekiro Shadows Die Twice","Need for Speed Carbon","It Takes Two","Tekken 8"
+];
+const platforms=[['PC GAMES','🖥️','123 titles'],['NINTENDO SWITCH GAMES','🎮','Switch collection'],['PS2 GAMES','🎮','PlayStation 2'],['PSP GAMES','🎮','Portable games'],['WII U GAMES','🎮','Nintendo Wii U'],['3DS GAMES','🎮','Nintendo 3DS'],['NDS GAMES','🎮','Nintendo DS'],['GAMECUBE GAMES','🎮','GameCube'],['DREAMCAST GAMES','🎮','Dreamcast'],['GBA GAMES','🎮','Game Boy Advance'],['ANDROID GAMES','📱','Mobile games'],['macOS GAMES','🍎','Mac collection']];
+let currentPlatform='PC GAMES', activeLetter='ALL';
+const $=id=>document.getElementById(id);
+function renderPlatforms(){ $('platforms').innerHTML=platforms.map(([name,emoji,sub])=>`<button class="platform ${name===currentPlatform?'selected':''}" data-platform="${name}" onclick="openPlatform('${name.replace(/'/g,"\\'")}')"><span class="emoji">${emoji}</span><b>${name}</b><small>${sub}</small></button>`).join(''); }
+function openPlatform(name){currentPlatform=name;activeLetter='ALL';$('search').value='';renderPlatforms();renderLibrary();$('library').scrollIntoView({behavior:'smooth',block:'start'});}
+function renderLetters(){const letters=['ALL',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];$('letters').innerHTML=letters.map(l=>`<button class="letter ${activeLetter===l?'active':''}" onclick="setLetter('${l}')">${l==='ALL'?'ALL':l}</button>`).join('');}
+function setLetter(l){activeLetter=l;renderLetters();renderGames();}
+function getGames(){return currentPlatform==='PC GAMES'?pcGames:[];}
+function renderLibrary(){const pc=currentPlatform==='PC GAMES';$('libraryTitle').textContent=pc?'PC Games':currentPlatform.replace(' GAMES',' Games');$('librarySub').textContent=pc?`${pcGames.length} titles in your PC collection.`:'This platform collection is ready for games to be added.';$('search').placeholder=pc?'Search PC games...':'Search this collection...';renderLetters();renderGames();}
+function renderGames(){const q=$('search').value.trim().toLowerCase();let games=getGames().filter(g=>(activeLetter==='ALL'||g.toUpperCase().startsWith(activeLetter))&&g.toLowerCase().includes(q));$('gameGrid').innerHTML=games.length?games.map((g,i)=>`<button class="game" onclick="selectGame(${pcGames.indexOf(g)})"><span class="disc">▶</span><b>${escapeHtml(g)}</b></button>`).join(''):`<div class="empty">${currentPlatform==='PC GAMES'?'No games match your search.':'No titles have been added to this platform yet.'}</div>`;}
+function selectGame(i){const name=pcGames[i];$('modalTitle').textContent=name;$('modalText').textContent='This title is in your TGX Gaming Zone collection. Add a game download or details link through your own trusted source when you are ready.';$('modal').classList.add('open');}
+function showAdminInfo(){$('modalTitle').textContent='Admin access';$('modalText').textContent='This fresh static website does not include a backend admin login. To manage games securely, connect a backend service and configure authentication before publishing admin controls.';$('modal').classList.add('open');}
+function closeModal(){$('modal').classList.remove('open');}function goHome(){window.scrollTo({top:0,behavior:'smooth'});}function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('search').addEventListener('input',renderGames);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal();});$('totalCount').textContent=pcGames.length;$('year').textContent=new Date().getFullYear();renderPlatforms();renderLibrary();
+</script>
+</body>
+</html>
