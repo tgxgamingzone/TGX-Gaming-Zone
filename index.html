@@ -289,16 +289,28 @@
 
   async function loadCategories() {
     if (!supabase) {
-      grid.innerHTML = '<p class="status">Connect Supabase to load your live game categories. Follow SETUP.md in the project folder.</p>';
+      // Keep the built-in categories clickable even before Supabase is configured.
+      categories = [...grid.querySelectorAll('button[data-category]')].map((button, index) => ({
+        id: `local-${index}`, name: button.dataset.category, sort_order: index
+      }));
+      message("publicStatus", "Showing built-in game categories.");
       return;
     }
     const { data, error } = await supabase.from("game_categories").select("id,name,sort_order").order("sort_order").order("name");
     if (error) {
-      // Keep the built-in category list visible if the database is unavailable.
-      message("publicStatus", "Showing the built-in game list. Connect Supabase to enable live admin updates.", true);
+      // Database errors must never remove the working built-in category buttons.
+      message("publicStatus", "Database unavailable — showing built-in categories.", true);
       return;
     }
-    categories = data || [];
+    // Keep all built-in categories, even if the database is empty or missing PC GAMES.
+    const builtInNames = [...grid.querySelectorAll('button[data-category]')].map(button => button.dataset.category);
+    const merged = [...(data || [])];
+    for (const name of builtInNames) {
+      if (!merged.some(item => String(item.name).trim().toUpperCase() === name.toUpperCase())) {
+        merged.push({ id: `local-${name}`, name, sort_order: merged.length });
+      }
+    }
+    categories = merged;
     renderPublic();
     message("publicStatus", `${categories.length} game categories`);
   }
@@ -393,6 +405,11 @@
       message("adminMessage", "Category deleted."); await refreshAdmin();
     }
   });
+
+  // Initialize local category data before any asynchronous database request.
+  categories = [...grid.querySelectorAll('button[data-category]')].map((button, index) => ({
+    id: `local-${index}`, name: button.dataset.category, sort_order: index
+  }));
 
   if (supabase) {
     supabase.auth.onAuthStateChange((_event, session) => {
